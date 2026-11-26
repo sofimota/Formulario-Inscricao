@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Inscrição</title>
+</head>
+<body>
+
+    <main>
+        
+        <section>
+            <header>
+                <h1>Formulário de inscrição</h1>
+                <p>Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+            </header>
+
+            <form>
+                <fieldset>
+                    <legend>Informações do participante</legend>
+
+                    <div>
+                        <label>Nome completo</label>
+                        <input type="text" placeholder="Ex: Nome Sobrenome">
+                    </div>
+
+                    <div>
+                        <label>Data de nascimento</label>
+                        <input type="text" placeholder="Ex: 01/01/2000">
+                    </div>
+
+                    <div>
+                        <label>CPF</label>
+                        <input type="text" placeholder="Ex: 000.000.000-00">
+                    </div>
+
+                    <div>
+                        <label>Sexo</label>
+                        <select>
+                            <option value="" disabled selected>Selecione</option>
+                            <option value="feminino">Feminino</option>
+                            <option value="masculino">Masculino</option>
+                            <option value="outro">Outro</option>
+                            <option value="nao-informar">Prefiro não informar</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>E-mail</label>
+                        <input type="email" placeholder="Ex: seunome@gmail.com ">
+                    </div>
+
+                    <div>
+                        <label>Telefone</label>
+                        <input type="tel" placeholder="Ex: 00 00000-0000">
+                    </div>
+
+                    <div>
+                        <input type="checkbox">
+                        <label>
+                            Declaro que li e concordo com os 
+                            <a href="#">Termos e Condições</a> e com a 
+                            <a href="#">Política de Privacidade</a>.
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div>
+                    <button type="button">Cancelar</button>
+                    <button type="submit">Fazer inscrição</button>
+                </div>
+            </form>
+        </section>
+
+        <aside>
+            <div>
+                <img src="assets/Ilustration.png" alt="Ilustração de um estudante">
+            </div>
+            <div>
+                <img src="assets/logo-trilhas-inova.png" alt="Logo Trilhas e Inova Maranhão">
+            </div>
+        </aside>
+
+    </main>
+
+</body>
+</html>
