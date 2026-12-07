@@ -88,18 +88,24 @@ select:focus {
     border-color: #E43A12;
 }
 #erro-email,
-#erro-telefone {
+#erro-telefone,
+#erro-cpf,
+#erro-data {
     display: block;
     font-size: 12px;
     margin-top: 4px;
     color: #8F8881;
 }
 input.invalido + #erro-email,
-input.invalido + #erro-telefone {
+input.invalido + #erro-telefone,
+input.invalido + #erro-cpf,
+input.invalido + #erro-data {
     color: #E43A12;
 }
 input.valido + #erro-email,
-input.valido + #erro-telefone {
+input.valido + #erro-telefone,
+input.valido + #erro-cpf,
+input.valido + #erro-data {
     color: #2e7d32;
 }
 input[type="checkbox"] {
