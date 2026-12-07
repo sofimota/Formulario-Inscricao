@@ -70,3 +70,109 @@ telefoneInput.addEventListener("input", () => {
         mensagemTelefone.textContent = "";
     }
 });
+
+function validarCPF(cpf) {
+    let numeros = "";
+    for (let i = 0; i < cpf.length; i++) {
+        if (cpf[i] >= '0' && cpf[i] <= '9') {
+            numeros = numeros + cpf[i];
+        }
+    }
+
+    if (numeros.length !== 11) {
+        return false;
+    }
+
+    if (numeros === '00000000000' || numeros === '11111111111' || numeros === '22222222222' || 
+        numeros === '33333333333' || numeros === '44444444444' || numeros === '55555555555' || 
+        numeros === '66666666666' || numeros === '77777777777' || numeros === '88888888888' || 
+        numeros === '99999999999') {
+        return false;
+    }
+
+    let soma = 0;
+    for (let i = 0; i < 9; i++) {
+        soma = soma + Number(numeros[i]) * (10 - i);
+    }
+    let resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) {
+        resto = 0;
+    }
+    if (resto !== Number(numeros[9])) {
+        return false;
+    }
+
+    soma = 0;
+    for (let i = 0; i < 10; i++) {
+        soma = soma + Number(numeros[i]) * (11 - i);
+    }
+    resto = (soma * 10) % 11;
+    if (resto === 10 || resto === 11) {
+        resto = 0;
+    }
+    if (resto !== Number(numeros[10])) {
+        return false;
+    }
+
+    return true;
+}
+
+const cpfInput = document.querySelectorAll("input[type='text']")[2];
+const mensagemCpf = document.querySelector("#erro-cpf");
+
+cpfInput.addEventListener("input", () => {
+    const value = cpfInput.value;
+
+    if (validarCPF(value)) {
+        cpfInput.classList.add("valido");
+        cpfInput.classList.remove("invalido");
+        mensagemCpf.textContent = "CPF válido!";
+    } else if (value.length > 0) {
+        cpfInput.classList.add("invalido");
+        cpfInput.classList.remove("valido");
+        mensagemCpf.textContent = "CPF inválido (verifique os dígitos).";
+    } else {
+        cpfInput.classList.remove("valido", "invalido");
+        mensagemCpf.textContent = "";
+    }
+});
+
+const dataInput = document.querySelectorAll("input[type='text']")[1];
+const mensagemData = document.querySelector("#erro-data");
+
+dataInput.addEventListener("input", () => {
+    const value = dataInput.value.trim();
+    const partes = value.split('/');
+    
+    let dataValida = false;
+    if (partes.length === 3) {
+        const dia = Number(partes[0]);
+        const mes = Number(partes[1]);
+        const ano = Number(partes[2]);
+
+        if (!isNaN(dia) && !isNaN(mes) && !isNaN(ano)) {
+            const dataDigitada = new Date(ano, mes - 1, dia);
+            const hoje = new Date();
+
+            if (dataDigitada.getDate() === dia && 
+                dataDigitada.getMonth() === mes - 1 && 
+                dataDigitada.getFullYear() === ano && 
+                dataDigitada <= hoje) {
+                dataValida = true;
+            }
+        }
+    }
+
+    if (dataValida) {
+        dataInput.classList.add("valido");
+        dataInput.classList.remove("invalido");
+        mensagemData.textContent = "Data de nascimento válida!";
+    } else if (value.length > 0) {
+        dataInput.classList.add("invalido");
+        dataInput.classList.remove("valido");
+        mensagemData.textContent = "Data inválida ou no futuro (use DD/MM/AAAA).";
+    } else {
+        dataInput.classList.remove("valido", "invalido");
+        mensagemData.textContent = "";
+    }
+});
