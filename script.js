@@ -32,39 +32,42 @@ emailInput.addEventListener("input", () => {
     }
 });
 
-const telefoneInput = document.querySelector("input[type='tel']");
+function validarTelefone(telefone) {
+    const regexTelefone = /^(\(?\d{2}\)?\s?)?(\d{4,5})-?(\d{4})$/;
+    
+    let numeros = "";
+    for (let i = 0; i < telefone.length; i++) {
+        if (telefone[i] >= '0' && telefone[i] <= '9') {
+            numeros = numeros + telefone[i];
+        }
+    }
+
+    if (numeros.length !== 10 && numeros.length !== 11) {
+        return false;
+    }
+
+    return regexTelefone.test(telefone);
+}
+
+const telefoneInput = document.querySelector("#campo-telefone");
 const mensagemTelefone = document.querySelector("#erro-telefone");
 
 telefoneInput.addEventListener("input", () => {
     const value = telefoneInput.value;
-    let qtdNumeros = 0;
-    let temLetra = false;
 
-    for (let i = 0; i < value.length; i++) {
-        if (value[i] >= '0' && value[i] <= '9') {
-            qtdNumeros++;
-        } else if (value[i] !== ' ' && value[i] !== '(' && value[i] !== ')' && value[i] !== '-') {
-            temLetra = true;
-        }
-    }
-
-    if (qtdNumeros > 11) {
-        telefoneInput.value = value.substring(0, value.length - 1);
-        return;
-    }
-
-    if (temLetra) {
-        telefoneInput.classList.add("invalido");
-        telefoneInput.classList.remove("valido");
-        mensagemTelefone.textContent = "Não pode conter letras.";
-    } else if (qtdNumeros > 0 && qtdNumeros < 10) {
-        telefoneInput.classList.add("invalido");
-        telefoneInput.classList.remove("valido");
-        mensagemTelefone.textContent = "Digite o número completo (10 ou 11 dígitos).";
-    } else if (qtdNumeros === 10 || qtdNumeros === 11) {
+    if (validarTelefone(value)) {
         telefoneInput.classList.add("valido");
         telefoneInput.classList.remove("invalido");
         mensagemTelefone.textContent = "Telefone válido!";
+    } else if (value.length > 0) {
+        telefoneInput.classList.add("invalido");
+        telefoneInput.classList.remove("valido");
+        let numerosAtuais = value.replace(/\D/g, "").length;
+        if (numerosAtuais < 10) {
+            mensagemTelefone.textContent = "Faltam números (use 10 ou 11 dígitos).";
+        } else {
+            mensagemTelefone.textContent = "Telefone inválido (verifique o formato).";
+        }
     } else {
         telefoneInput.classList.remove("valido", "invalido");
         mensagemTelefone.textContent = "";
